@@ -1,0 +1,41 @@
+# Jenus AI — Root Requirements (Split by Runtime Target)
+#
+# Use `environment/install_dependencies.py` for hardware-aware installation:
+#   - On Google Colab GPU: `python environment/install_dependencies.py --mode colab`
+#   - On Local PC (CPU-only): `python environment/install_dependencies.py --mode local`
+#
+# Note: `bitsandbytes` is intentionally omitted from CPU-only local installs and
+# installed conditionally on CUDA GPUs via `environment/install_dependencies.py`.
+
+# --- Core ML & Hugging Face ---
+transformers>=4.46.0,<6.0.0
+tokenizers>=0.20.0
+datasets>=3.0.0
+safetensors>=0.4.5
+sentencepiece>=0.2.0
+accelerate>=1.0.0
+peft>=0.13.0
+trl>=0.12.0
+einops>=0.8.0
+
+# --- Evaluation ---
+evaluate>=0.4.3
+rouge-score>=0.1.2
+sacrebleu>=2.4.0
+
+# --- Chatbot Backend & RAG ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12
+pydantic>=2.8.0
+httpx>=0.27.0
+faiss-cpu>=1.8.0
+sentence-transformers>=3.0.0
+pypdf>=5.0.0
+python-docx>=1.1.0
+pandas>=2.2.0
+
+# --- Utilities & Notebooks ---
+pyyaml>=6.0
+tqdm>=4.66.0
+jupyter>=1.1.0

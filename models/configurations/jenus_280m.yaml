@@ -1,0 +1,38 @@
+# Jenus v0 — Primary From-Scratch Language Model Configuration (~281.6M Parameters)
+# Designed to train from zero (random initialization) on Google Colab Free T4 GPU (15-16 GB VRAM)
+# using public open-source pretraining & instruction datasets (English-first, all-language BPE capable).
+
+model:
+  name: "jenus-v0-280m"
+  vocab_size: 32768            # Byte-level BPE (supports English + all UTF-8 languages cleanly)
+  d_model: 1024
+  n_layers: 22
+  n_heads: 16
+  n_kv_heads: 4                # 4:1 Grouped-Query Attention (memory-efficient KV cache)
+  intermediate_size: 2816      # SwiGLU hidden size (256-aligned for Tensor Cores)
+  max_seq_len: 2048
+  rope_theta: 10000.0
+  norm_eps: 1.0e-6
+  dropout: 0.0
+  tie_word_embeddings: true
+  gradient_checkpointing: true
+
+tokenizer:
+  type: "byte_level_bpe"
+  vocab_size: 32768
+  special_tokens:
+    - "<|endoftext|>"
+    - "<|pad|>"
+    - "<|system|>"
+    - "<|user|>"
+    - "<|assistant|>"
+
+colab_t4_recommended:
+  precision: "fp16"
+  micro_batch_size: 2
+  seq_len: 1024
+  gradient_accumulation_steps: 32
+  effective_tokens_per_step: 65536
+  learning_rate: 4.0e-4
+  min_lr: 4.0e-5
+  weight_decay: 0.1

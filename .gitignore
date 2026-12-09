@@ -1,0 +1,56 @@
+# Python & Environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Local caches (kept on E: drive to protect C: drive)
+.cache/
+*.tmp
+*.log
+
+# Secrets & local config
+.env
+*.key
+*.pem
+
+# Large model weights, checkpoints, and raw datasets (stored on Colab / Google Drive)
+models/base_models/*
+!models/base_models/.gitkeep
+models/fine_tuned/*
+!models/fine_tuned/.gitkeep
+models/checkpoints/*
+!models/checkpoints/.gitkeep
+datasets/raw/*
+!datasets/raw/.gitkeep
+datasets/processed/*
+!datasets/processed/.gitkeep
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+*.ckpt
+
+# Vector DB indexes & user uploads
+rag/vector_store/*
+!rag/vector_store/.gitkeep
+rag/uploads/*
+!rag/uploads/.gitkeep
+
+# Frontend
+chatbot/frontend/node_modules/
+chatbot/frontend/dist/
+chatbot/frontend/.vite/
+
+# Legacy archive local logs & caches
+legacy_v1/**/__pycache__/
+legacy_v1/data/
+legacy_v1/.env
+
+# OS
+.DS_Store
+Thumbs.db

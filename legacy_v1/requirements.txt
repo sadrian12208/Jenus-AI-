@@ -1,0 +1,39 @@
+# === Jenus AI v2.0 - Dependencies ===
+# ALL LOCAL/CUSTOM - NO EXTERNAL AI APIS
+
+# Server & UI
+fastapi==0.115.12
+uvicorn[standard]==0.34.3
+websockets==15.0.1
+python-multipart==0.0.20
+
+# Local OS & Automation Tools
+pygame==2.6.1
+keyboard==0.13.5
+pyautogui==0.9.54
+AppOpener==1.8
+playwright==1.52.0    # Local browser automation
+pyttsx3==2.90         # Local Text-to-Speech (OS engine)
+
+# Web Scraping & HTTP (for local search agent)
+beautifulsoup4==4.13.4
+requests==2.32.3
+httpx==0.28.1
+
+# Image Processing & Utilities
+Pillow==11.2.1
+python-dotenv==1.1.0
+rich==14.0.0
+aiofiles==24.1.0
+psutil==7.0.0
+scipy>=1.10.0
+
+# === Custom Model Training (ALL LOCAL) ===
+torch>=2.0.0
+numpy>=1.24.0
+torchvision>=0.15.0   # For image model training
+datasets>=2.14.0
+tokenizers>=0.13.0
+pyyaml>=6.0
+tqdm>=4.65.0
+wandb>=0.15.0

@@ -1,0 +1,37 @@
+# Jenus v0-Mini — Fast Baseline / Experimentation Configuration (~125.85M Parameters)
+# Optional smaller tier for rapid Colab T4 smoke-runs and ablation checks before 280M runs.
+
+model:
+  name: "jenus-v0-125m"
+  vocab_size: 32768            # Byte-level BPE (supports English + all UTF-8 languages cleanly)
+  d_model: 768
+  n_layers: 16
+  n_heads: 12
+  n_kv_heads: 4                # 3:1 Grouped-Query Attention (memory-efficient KV cache)
+  intermediate_size: 2048      # SwiGLU hidden size
+  max_seq_len: 2048
+  rope_theta: 10000.0
+  norm_eps: 1.0e-6
+  dropout: 0.0
+  tie_word_embeddings: true
+  gradient_checkpointing: true
+
+tokenizer:
+  type: "byte_level_bpe"
+  vocab_size: 32768
+  special_tokens:
+    - "<|endoftext|>"
+    - "<|pad|>"
+    - "<|system|>"
+    - "<|user|>"
+    - "<|assistant|>"
+
+colab_t4_recommended:
+  precision: "fp16"
+  micro_batch_size: 4
+  seq_len: 1024
+  gradient_accumulation_steps: 16
+  effective_tokens_per_step: 65536
+  learning_rate: 6.0e-4
+  min_lr: 6.0e-5
+  weight_decay: 0.1

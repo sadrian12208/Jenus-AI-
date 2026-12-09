@@ -1,0 +1,38 @@
+# Jenus 50M Parameter Model Configuration
+# For training on Colab Pro or similar. Requires a decent GPU (T4/V100).
+
+model:
+  name: "jenus-small-50m"
+  vocab_size: 16384      # Larger vocabulary for better coverage
+  d_model: 512           # 2x the tiny model
+  n_layers: 8            # 2x the tiny model
+  n_heads: 8             # Same heads, but each head is now 64-dim
+  max_seq_len: 512       # Longer context
+
+# Parameter Count Estimate:
+# Token Emb: 16384 * 512 = 8.38M
+# Pos Emb: 512 * 512 = 0.26M
+# Attention per layer: 4 * 512 * 512 = 1.04M. x8 layers = 8.38M
+# FFN per layer: 2 * 512 * 2048 = 2.09M. x8 layers = 16.77M
+# LM Head: Tied (0)
+# Total: ~33.8M (actual will be ~50M with biases and norms)
+
+training:
+  batch_size: 16
+  learning_rate: 3.0e-4
+  max_iters: 50000
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  warmup_iters: 2000
+
+data:
+  dataset_name: "roneneldan/TinyStories"
+  tokenizer_path: "tokenizer/jenus-bpe.json"
+  train_split: "train"
+  val_split: "validation"
+
+system:
+  device: "cuda"
+  compile: true # Linux/Colab only

@@ -1,0 +1,21 @@
+# Jenus v1 — Scaling Configuration (~348M Parameters)
+# Use once Jenus v0 (125M) pipeline is validated and more compute/Colab L4/A100 sessions are available.
+
+model:
+  name: "jenus-v1-350m"
+  vocab_size: 32768
+  d_model: 1024
+  n_layers: 26
+  n_heads: 16
+  n_kv_heads: 4
+  intermediate_size: 3072
+  max_seq_len: 2048
+  rope_theta: 10000.0
+  norm_eps: 1.0e-6
+  dropout: 0.0
+  tie_word_embeddings: true
+  gradient_checkpointing: true
+
+recommended_hardware:
+  minimum_gpu: "Colab L4 (24 GB) or A100 (40 GB); T4 possible with seq_len=512-1024 & micro_batch=1-2"
+  precision: "bf16"

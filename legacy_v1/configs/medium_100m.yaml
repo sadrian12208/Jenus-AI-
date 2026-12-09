@@ -1,0 +1,38 @@
+# Jenus 100M Parameter Model Configuration
+# Requires Colab Pro+ with V100 or A100 GPU.
+
+model:
+  name: "jenus-medium-100m"
+  vocab_size: 32000       # Full vocabulary
+  d_model: 768            # 3x the tiny model
+  n_layers: 12            # GPT-2 small depth
+  n_heads: 12             # Standard for this size
+  max_seq_len: 1024       # Full context
+
+# Parameter Count Estimate:
+# Token Emb: 32000 * 768 = 24.57M
+# Pos Emb: 1024 * 768 = 0.78M
+# Attention per layer: 4 * 768 * 768 = 2.35M. x12 layers = 28.3M
+# FFN per layer: 2 * 768 * 3072 = 4.71M. x12 layers = 56.6M
+# LM Head: Tied (0)
+# Total: ~110M
+
+training:
+  batch_size: 8
+  learning_rate: 2.0e-4
+  max_iters: 100000
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  warmup_iters: 5000
+
+data:
+  dataset_name: "roneneldan/TinyStories"
+  tokenizer_path: "tokenizer/jenus-bpe.json"
+  train_split: "train"
+  val_split: "validation"
+
+system:
+  device: "cuda"
+  compile: true

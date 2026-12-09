@@ -1,0 +1,12 @@
+# Optional Backup / Benchmark Reference Model (NOT loaded by default)
+# Selected solely for Phase 3 benchmark comparison or optional future open-science baseline,
+# because OLMo-2 publishes code, weights, AND full pretraining data under Apache 2.0.
+
+model:
+  hf_repo_id: "allenai/OLMo-2-0425-1B"
+  hf_instruct_repo_id: "allenai/OLMo-2-0425-1B-Instruct"
+  license: "Apache-2.0"
+  context_length: 4096
+  parameters: "~1.1B"
+  role: "optional_benchmark_and_backup_only"
+  notes: "Jenus primary development trains our own Jenus-125M from zero using public datasets (including Dolma/OLMo-mix style corpora), without relying on external pretrained weights."

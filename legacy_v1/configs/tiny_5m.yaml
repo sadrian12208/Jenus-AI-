@@ -1,0 +1,30 @@
+# Jenus 5M Parameter Model Configuration
+# Designed for learning language basics. Easy to train on a local PC or free Colab GPU.
+
+model:
+  name: "jenus-tiny-5m"
+  vocab_size: 8192       # Small vocabulary to keep embedding matrix small
+  d_model: 256           # Embedding dimension
+  n_layers: 4            # Number of transformer blocks
+  n_heads: 8             # Number of attention heads
+  max_seq_len: 256       # Maximum context length
+
+training:
+  batch_size: 32
+  learning_rate: 5.0e-4
+  max_iters: 10000
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  warmup_iters: 500
+
+data:
+  dataset_name: "roneneldan/TinyStories" # Great for learning basic English grammar
+  tokenizer_path: "tokenizer/jenus-bpe.json"
+  train_split: "train"
+  val_split: "validation"
+
+system:
+  device: "cuda" # 'cuda' for GPU, 'cpu' for CPU. Script will auto-detect.
+  compile: false # Set to true on Linux/Colab for speedup (requires PyTorch 2.0)
