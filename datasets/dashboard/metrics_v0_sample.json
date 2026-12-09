@@ -1,0 +1,64 @@
+{
+  "version": "v0_sample",
+  "generated_at_utc": "2026-12-09T11:56:26.536730+00:00",
+  "config": {
+    "min_chars": 20,
+    "max_chars": 32000,
+    "min_words": 4,
+    "max_line_repetition_ratio": 0.6,
+    "train_ratio": 0.85,
+    "val_ratio": 0.08,
+    "test_ratio": 0.07,
+    "seed": 42,
+    "allow_non_commercial": false,
+    "allowed_languages": null,
+    "version": "v0_sample"
+  },
+  "input_files": [
+    "E:\\jenus Ai\\datasets\\sample_data\\demo_corpus.jsonl",
+    "E:\\jenus Ai\\datasets\\sample_data\\demo_qa.csv",
+    "E:\\jenus Ai\\datasets\\sample_data\\demo_notes.txt"
+  ],
+  "total_input_records": 16,
+  "total_records": 11,
+  "total_tokens": 321,
+  "token_counting_method": "estimated_word_heuristic",
+  "invalid_records": 2,
+  "duplicate_records_removed": 1,
+  "duplicate_percentage": 8.33,
+  "license_filtered_records": 1,
+  "quality_filtered_records": 1,
+  "language_filtered_records": 0,
+  "splits": {
+    "training": 9,
+    "validation": 1,
+    "testing": 1
+  },
+  "language_distribution": {
+    "en": 10,
+    "bn": 1
+  },
+  "dataset_categories": {
+    "General Knowledge": 3,
+    "Computer Science": 2,
+    "Economics": 1,
+    "Bengali Language": 1,
+    "Reasoning": 1,
+    "Programming": 1,
+    "Mathematics": 1,
+    "Instruction Following": 1
+  },
+  "data_sources": {
+    "sample_csv": 4,
+    "local_custom": 3,
+    "sample_chat": 2,
+    "sample_bn": 1,
+    "sample_edu": 1
+  },
+  "licensing_status": {
+    "Apache-2.0": 4,
+    "Unspecified": 3,
+    "MIT": 3,
+    "CC-BY-4.0": 1
+  }
+}

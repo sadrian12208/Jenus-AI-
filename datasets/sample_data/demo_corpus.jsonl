@@ -1,0 +1,9 @@
+{"text": "Transformers use scaled dot-product attention to model token relationships across sequences efficiently.", "category": "Computer Science", "source": "sample_edu", "license": "Apache-2.0", "commercial_allowed": true}
+{"text": "Transformers use scaled dot-product attention to model token relationships across sequences efficiently.", "category": "Computer Science", "source": "sample_edu", "license": "Apache-2.0", "commercial_allowed": true}
+{"text": "Too short", "category": "English Language", "source": "sample_edu", "license": "Apache-2.0", "commercial_allowed": true}
+{"text": "", "category": "English Language", "source": "sample_edu", "license": "Apache-2.0", "commercial_allowed": true}
+{"messages": [{"role": "user", "content": "Explain why RMSNorm is used in modern language models."}, {"role": "assistant", "content": "RMSNorm normalizes activations using only the root mean square without subtracting the mean, saving computation while preserving training stability."}], "category": "Instruction Following", "source": "sample_chat", "license": "Apache-2.0", "commercial_allowed": true}
+{"messages": [{"role": "user", "content": "How does Rotary Position Embedding (RoPE) work?"}, {"role": "assistant", "content": "RoPE rotates query and key vectors in 2D subspaces according to token position, encoding relative distances naturally."}], "category": "Reasoning", "source": "sample_chat", "license": "Apache-2.0", "commercial_allowed": true}
+{"text": "In Newtonian mechanics, force equals mass multiplied by acceleration when mass stays constant.", "category": "Physics", "source": "sample_nc", "license": "CC-BY-NC-4.0", "commercial_allowed": false}
+{"text": "নিজের ওপেন-সোর্স মডেল বানানোর জন্য পরিষ্কার এবং লাইসেন্সকৃত ডেটাসেট অত্যন্ত গুরুত্বপূর্ণ।", "category": "Bengali Language", "source": "sample_bn", "license": "CC-BY-4.0", "commercial_allowed": true}
+{invalid json line

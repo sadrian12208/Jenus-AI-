@@ -1,0 +1,5 @@
+The water cycle describes how water evaporates from Earth's surface, rises into the atmosphere, cools and condenses into clouds, and returns as precipitation.
+<|endoftext|>
+Open-source scientific research thrives when datasets include transparent licensing, clear source attribution, and reproducible preprocessing scripts.
+<|endoftext|>
+A Byte-level BPE tokenizer encodes text into UTF-8 bytes before merging frequent pairs, allowing any script or code symbol to be represented without unknown tokens.

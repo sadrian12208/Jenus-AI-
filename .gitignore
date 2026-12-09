@@ -28,6 +28,12 @@ datasets/raw/*
 !datasets/raw/.gitkeep
 datasets/processed/*
 !datasets/processed/.gitkeep
+datasets/training/*
+!datasets/training/.gitkeep
+datasets/validation/*
+!datasets/validation/.gitkeep
+datasets/testing/*
+!datasets/testing/.gitkeep
 *.pt
 *.pth
 *.bin

@@ -1,0 +1,5 @@
+instruction,input,output,category,source,license,commercial_allowed
+"What is gradient accumulation?","","Gradient accumulation sums gradients over multiple micro-batches before updating weights, letting small GPUs train with larger effective batch sizes.","Computer Science","sample_csv","MIT","true"
+"Write a Python function to compute factorial recursively.","n=5","def factorial(n):\n    return 1 if n <= 1 else n * factorial(n - 1)","Programming","sample_csv","MIT","true"
+"Solve 2x + 6 = 14 for x.","","Subtract 6 from both sides to get 2x = 8, then divide by 2 to obtain x = 4.","Mathematics","sample_csv","MIT","true"
+"Explain supply and demand briefly.","","When demand rises while supply stays fixed, prices tend to increase until market equilibrium is restored.","Economics","sample_csv","Apache-2.0","true"

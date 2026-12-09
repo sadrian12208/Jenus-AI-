@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Jenus AI Dataset Dashboard (v0_sample)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; background: #0f172a; color: #e2e8f0; }
+  h1, h2 { color: #38bdf8; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .card { background: #1e293b; padding: 1rem; border-radius: 10px; border: 1px solid #334155; }
+  .val { font-size: 1.5rem; font-weight: 700; color: #f8fafc; }
+  .lbl { font-size: 0.85rem; color: #94a3b8; }
+  .tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 8px; overflow: hidden; }
+  th, td { padding: 0.6rem 0.8rem; border-bottom: 1px solid #334155; text-align: left; }
+  th { background: #0284c7; color: #fff; }
+</style>
+</head>
+<body>
+  <h1>Jenus AI — Dataset Dashboard (v0_sample)</h1>
+  <p>Generated: 2026-12-09T11:56:26.536730+00:00 | Token Method: estimated_word_heuristic</p>
+  <div class="grid">
+    <div class="card"><div class="lbl">Total Clean Records</div><div class="val">11</div></div>
+    <div class="card"><div class="lbl">Total Tokens</div><div class="val">321</div></div>
+    <div class="card"><div class="lbl">Duplicate %</div><div class="val">8.33%</div></div>
+    <div class="card"><div class="lbl">Invalid Records</div><div class="val">2</div></div>
+    <div class="card"><div class="lbl">Train / Val / Test</div><div class="val">9 / 1 / 1</div></div>
+  </div>
+  <div class="tables">
+    <div><h2>Language Distribution</h2><table><tr><th>Language</th><th>Count</th></tr><tr><td>en</td><td>10</td></tr><tr><td>bn</td><td>1</td></tr></table></div>
+    <div><h2>Dataset Categories</h2><table><tr><th>Category</th><th>Count</th></tr><tr><td>General Knowledge</td><td>3</td></tr><tr><td>Computer Science</td><td>2</td></tr><tr><td>Economics</td><td>1</td></tr><tr><td>Bengali Language</td><td>1</td></tr><tr><td>Reasoning</td><td>1</td></tr><tr><td>Programming</td><td>1</td></tr><tr><td>Mathematics</td><td>1</td></tr><tr><td>Instruction Following</td><td>1</td></tr></table></div>
+    <div><h2>Data Sources</h2><table><tr><th>Source</th><th>Count</th></tr><tr><td>sample_csv</td><td>4</td></tr><tr><td>local_custom</td><td>3</td></tr><tr><td>sample_chat</td><td>2</td></tr><tr><td>sample_bn</td><td>1</td></tr><tr><td>sample_edu</td><td>1</td></tr></table></div>
+    <div><h2>Licensing Status</h2><table><tr><th>License</th><th>Count</th></tr><tr><td>Apache-2.0</td><td>4</td></tr><tr><td>Unspecified</td><td>3</td></tr><tr><td>MIT</td><td>3</td></tr><tr><td>CC-BY-4.0</td><td>1</td></tr></table></div>
+  </div>
+</body>
+</html>

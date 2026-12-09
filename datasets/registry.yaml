@@ -1,0 +1,277 @@
+# Jenus AI — Curated Public Dataset Registry (Phase 4)
+# Every entry tracks source provenance, verified license, commercial policy, and target stage.
+# NOTE: Never assume publicly accessible data is unrestricted. Non-commercial datasets (cc-by-nc)
+# are explicitly marked `commercial_allowed: false` and excluded when strict permissive mode is enabled.
+
+policy:
+  default_stage: "stage_1_english_chat"
+  exclude_non_commercial_by_default: true
+  require_attribution_tracking: true
+
+categories:
+  - id: 1
+    name: "General Knowledge"
+    stage: "stage_1_english_chat"
+    sources:
+      - dataset_id: "HuggingFaceFW/fineweb-edu"
+        subset: "sample-10BT"
+        license: "ODC-By-1.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu"
+        notes: "Educational web pages filtered for knowledge density; also subject to Common Crawl ToU."
+      - dataset_id: "allenai/dolmino-mix-1124"
+        subset: "default"
+        license: "ODC-By-1.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/allenai/dolmino-mix-1124"
+        notes: "OLMo 2 Stage-2 high-quality public mix (upstream component terms apply)."
+      - dataset_id: "wikimedia/wikipedia"
+        subset: "20231101.en"
+        license: "CC-BY-SA-3.0 / GFDL"
+        commercial_allowed: true
+        share_alike: true
+        provenance: "https://huggingface.co/datasets/wikimedia/wikipedia"
+        notes: "Encyclopedic articles; ShareAlike license."
+
+  - id: 2
+    name: "Mathematics"
+    stage: "stage_2_domains_and_tools"
+    sources:
+      - dataset_id: "openai/gsm8k"
+        subset: "main"
+        license: "MIT"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/openai/gsm8k"
+        notes: "Grade-school multi-step math reasoning."
+      - dataset_id: "nvidia/OpenMathInstruct-2"
+        subset: "default"
+        license: "CC-BY-4.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/nvidia/OpenMathInstruct-2"
+        notes: "Permissive math instruction tuning set."
+
+  - id: 3
+    name: "Physics"
+    stage: "stage_2_domains_and_tools"
+    sources:
+      - dataset_id: "HuggingFaceTB/cosmopedia"
+        subset: "openstax"
+        license: "Apache-2.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia"
+        notes: "Permissive synthetic science/physics textbook chapters."
+      - dataset_id: "camel-ai/physics"
+        subset: "default"
+        license: "CC-BY-NC-4.0"
+        commercial_allowed: false
+        provenance: "https://huggingface.co/datasets/camel-ai/physics"
+        notes: "NON-COMMERCIAL ONLY — excluded automatically unless allow_non_commercial=true."
+
+  - id: 4
+    name: "Chemistry"
+    stage: "stage_2_domains_and_tools"
+    sources:
+      - dataset_id: "HuggingFaceTB/cosmopedia"
+        subset: "openstax"
+        license: "Apache-2.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia"
+      - dataset_id: "camel-ai/chemistry"
+        subset: "default"
+        license: "CC-BY-NC-4.0"
+        commercial_allowed: false
+        provenance: "https://huggingface.co/datasets/camel-ai/chemistry"
+        notes: "NON-COMMERCIAL ONLY — excluded automatically unless allow_non_commercial=true."
+
+  - id: 5
+    name: "Computer Science"
+    stage: "stage_2_domains_and_tools"
+    sources:
+      - dataset_id: "HuggingFaceTB/smollm-corpus"
+        subset: "cosmopedia-v2"
+        license: "ODC-By-1.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus"
+
+  - id: 6
+    name: "Programming"
+    stage: "stage_2_domains_and_tools"
+    sources:
+      - dataset_id: "HuggingFaceTB/smollm-corpus"
+        subset: "python-edu"
+        license: "ODC-By-1.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus"
+        notes: "Educational Python files; inspect upstream repo license constraints where applicable."
+      - dataset_id: "bigcode/the-stack-smol"
+        subset: "default"
+        license: "Multi-license (permissive source repos)"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/bigcode/the-stack-smol"
+        notes: "Small multi-language code subset; upstream repository licenses apply."
+
+  - id: 7
+    name: "Engineering"
+    stage: "stage_2_domains_and_tools"
+    sources:
+      - dataset_id: "HuggingFaceFW/fineweb-edu"
+        subset: "sample-10BT"
+        license: "ODC-By-1.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu"
+
+  - id: 8
+    name: "Economics"
+    stage: "stage_2_domains_and_tools"
+    sources:
+      - dataset_id: "HuggingFaceTB/cosmopedia"
+        subset: "stanford"
+        license: "Apache-2.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia"
+
+  - id: 9
+    name: "History"
+    stage: "stage_1_english_chat"
+    sources:
+      - dataset_id: "wikimedia/wikipedia"
+        subset: "20231101.en"
+        license: "CC-BY-SA-3.0 / GFDL"
+        commercial_allowed: true
+        share_alike: true
+        provenance: "https://huggingface.co/datasets/wikimedia/wikipedia"
+
+  - id: 10
+    name: "Geography"
+    stage: "stage_1_english_chat"
+    sources:
+      - dataset_id: "wikimedia/wikipedia"
+        subset: "20231101.en"
+        license: "CC-BY-SA-3.0 / GFDL"
+        commercial_allowed: true
+        share_alike: true
+        provenance: "https://huggingface.co/datasets/wikimedia/wikipedia"
+
+  - id: 11
+    name: "Bengali Language"
+    stage: "stage_3_bengali_and_multilingual"
+    sources:
+      - dataset_id: "wikimedia/wikipedia"
+        subset: "20231101.bn"
+        license: "CC-BY-SA-3.0 / GFDL"
+        commercial_allowed: true
+        share_alike: true
+        provenance: "https://huggingface.co/datasets/wikimedia/wikipedia"
+      - dataset_id: "subhajitmahata84/BanglaBridge"
+        subset: "default"
+        license: "CC-BY-4.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/subhajitmahata84"
+        notes: "Verify exact dataset repo card and license tag on Hugging Face prior to large download."
+
+  - id: 12
+    name: "English Language"
+    stage: "stage_1_english_chat"
+    sources:
+      - dataset_id: "roneneldan/TinyStories"
+        subset: "default"
+        license: "CDLA-Sharing-1.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/roneneldan/TinyStories"
+        notes: "Clean synthetic short English stories — great early grammar warmup for small models."
+      - dataset_id: "HuggingFaceFW/fineweb-edu"
+        subset: "sample-10BT"
+        license: "ODC-By-1.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu"
+
+  - id: 13
+    name: "Scientific Research"
+    stage: "stage_2_domains_and_tools"
+    sources:
+      - dataset_id: "allenai/dolma"
+        subset: "v1_6-sample"
+        license: "ODC-By-1.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/allenai/dolma"
+      - dataset_id: "allenai/sciq"
+        subset: "default"
+        license: "CC-BY-NC-3.0"
+        commercial_allowed: false
+        provenance: "https://huggingface.co/datasets/allenai/sciq"
+        notes: "NON-COMMERCIAL ONLY — excluded automatically unless allow_non_commercial=true."
+
+  - id: 14
+    name: "Reasoning"
+    stage: "stage_2_domains_and_tools"
+    sources:
+      - dataset_id: "HuggingFaceTB/smoltalk"
+        subset: "all"
+        license: "Apache-2.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/HuggingFaceTB/smoltalk"
+
+  - id: 15
+    name: "Question Answering"
+    stage: "stage_1_english_chat"
+    sources:
+      - dataset_id: "databricks/databricks-dolly-15k"
+        subset: "default"
+        license: "CC-BY-SA-3.0"
+        commercial_allowed: true
+        share_alike: true
+        provenance: "https://huggingface.co/datasets/databricks/databricks-dolly-15k"
+
+  - id: 16
+    name: "Instruction Following"
+    stage: "stage_1_english_chat"
+    sources:
+      - dataset_id: "OpenAssistant/oasst1"
+        subset: "default"
+        license: "Apache-2.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/OpenAssistant/oasst1"
+      - dataset_id: "HuggingFaceTB/smoltalk"
+        subset: "all"
+        license: "Apache-2.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/HuggingFaceTB/smoltalk"
+
+  - id: 17
+    name: "Local File Control & Tool Calling (MCP / OS Tools)"
+    stage: "stage_2_domains_and_tools"
+    sources:
+      - dataset_id: "glaiveai/glaive-function-calling-v2"
+        subset: "default"
+        license: "Apache-2.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/glaiveai/glaive-function-calling-v2"
+        notes: "Lawful public function-calling training format; pair with explicit JSON tool schemas in Phase 6/11 (no proprietary Claude/Cursor data exists publicly)."
+
+  - id: 18
+    name: "Authorized Web Inspection & Software Analysis"
+    stage: "stage_2_domains_and_tools"
+    sources:
+      - dataset_id: "HuggingFaceTB/smollm-corpus"
+        subset: "cosmopedia-v2"
+        license: "ODC-By-1.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus"
+        notes: "No lawful public dataset exists specifically for 'website reverse engineering'; use open web standards, HTTP/DOM analysis, and authorized debugging tasks instead."
+
+  - id: 19
+    name: "Full Agentic Workflows & Multi-Step Tool Use"
+    stage: "stage_2_domains_and_tools"
+    sources:
+      - dataset_id: "glaiveai/glaive-function-calling-v2"
+        subset: "default"
+        license: "Apache-2.0"
+        commercial_allowed: true
+        provenance: "https://huggingface.co/datasets/glaiveai/glaive-function-calling-v2"
+      - dataset_id: "Salesforce/xlam-function-calling-60k"
+        subset: "default"
+        license: "CC-BY-4.0"
+        commercial_allowed: true
+        gated: true
+        provenance: "https://huggingface.co/datasets/Salesforce/xlam-function-calling-60k"
+        notes: "Gated on Hugging Face — requires accepting license terms and HF login before downloading."
