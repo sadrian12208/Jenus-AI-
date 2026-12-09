@@ -5,7 +5,6 @@
 Jenus AI starts from **zero (random initialization)** using our own open-source PyTorch implementation ([models/jenus_model.py](../models/jenus_model.py)) and trains **strictly on publicly available, openly licensed training datasets**—including the same public corpora used by true open-source projects like Ai2's OLMo (`dolma`, `olmo-mix-1124`, `dolmino-mix-1124`), Hugging Face `FineWeb-Edu`, `SmolLM-Corpus`, `Wikimedia/wikipedia`, and open chat datasets (`OpenAssistant/oasst1`, `SmolTalk`).
 
 - **Primary Model:** **`Jenus-v0-280M`** (`models/configurations/jenus_280m.yaml`) — **281.59M parameters**, built and trained from zero on Google Colab Free T4 GPU.
-- **Fast Baseline / Ablation Config:** **`Jenus-v0-125M`** (`models/configurations/jenus_125m.yaml`) — **125.85M parameters**, for rapid smoke-runs when iterating on hyperparameters.
 - **Future Scaling Roadmap (Same Codebase & Tokenizer):** `Jenus-v0-280M` (Colab T4) → `Jenus-v1-350M` (Colab L4/A100) → `Jenus-v2-1B` (Future multi-GPU / A100).
 - **Optional Backup / Benchmark Reference:** **`allenai/OLMo-2-0425-1B`** (`models/configurations/backup_olmo2_1b.yaml`, Apache 2.0) — **not downloaded or required by default**; documented solely as an optional open-data reference/benchmark comparison in Phase 9.
 
@@ -33,7 +32,6 @@ Measured static/estimated training memory (`meta` device parameter count + `esti
 | Model Tier | Parameters | FP16 Weights | Est. Training VRAM (with Grad Ckpt) | Target Hardware |
 |---|---:|---:|---:|---|
 | **Jenus-v0-280M (Primary)** | **281.59M** | **0.524 GB** | **5.064 GB** (`bs=2`, + ~1–2 GB CUDA overhead) | **Colab Free T4 (15–16 GB)** — comfortable fit across iterative sessions |
-| *Jenus-v0-125M (Fast Baseline)* | 125.85M | 0.234 GB | 2.485 GB (`bs=4`) | Colab Free T4 — ~2.2x faster per token for quick tests |
 | *Jenus-v1-350M (Scale-Up)* | 347.13M | 0.647 GB | 6.632 GB (`bs=2`, `seq_len=1024`) | Colab L4 (24 GB) / A100 / tight T4 |
 | *Jenus-v2-1B (Future)* | 1059.15M | 1.973 GB | 19.130 GB (`bs=1`) | Colab A100 (40–80 GB) / Multi-GPU |
 | *Optional Backup: OLMo-2 1B* | ~1.1B | ~2.2 GB | ~10–14 GB (4-bit QLoRA) / ~24 GB+ (full) | Colab T4 (QLoRA) / L4 / A100 |

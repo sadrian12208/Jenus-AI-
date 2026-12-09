@@ -46,5 +46,5 @@ python -m unittest environment/test_environment.py models/test_model.py -v
 
 - **Phase 1 (Complete):** Five-repository cloning (`E:\jenus training repo`) and architecture analysis (`documentation/repository_comparison.md`, `documentation/architecture.md`).
 - **Phase 2 (Complete):** `environment/environment_check.py`, `environment/install_dependencies.py`, `environment/setup_environment.ipynb`, `requirements.txt`, and cleanup utilities.
-- **Phase 3 (Complete):** Custom from-scratch `JenusForCausalLM` (`models/jenus_model.py`), `Jenus-v0-280M` primary config (`models/configurations/jenus_280m.yaml`) + `125M`/`350M`/`1B` scaling configs, `documentation/model_selection.md`, `notebooks/02_model_analysis.ipynb`, and verified unit tests.
+- **Phase 3 (Complete):** Custom from-scratch `JenusForCausalLM` (`models/jenus_model.py`), `Jenus-v0-280M` primary config (`models/configurations/jenus_280m.yaml`) + `350M`/`1B` scaling configs, `documentation/model_selection.md`, `notebooks/02_model_analysis.ipynb`, and verified unit tests.
 - **Legacy v1 Backup:** Previous prototype files are safely preserved in `legacy_v1/` (see `legacy_v1/README.md`).

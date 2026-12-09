@@ -18,19 +18,13 @@ class TestJenusModelArchitecture(unittest.TestCase):
     def test_yaml_configs_and_meta_parameter_counts(self):
         cfg_dir = PROJECT_ROOT / "models" / "configurations"
 
-        c125 = JenusConfig.from_yaml(cfg_dir / "jenus_125m.yaml")
         c280 = JenusConfig.from_yaml(cfg_dir / "jenus_280m.yaml")
         c350 = JenusConfig.from_yaml(cfg_dir / "jenus_350m.yaml")
         c1b = JenusConfig.from_yaml(cfg_dir / "jenus_1b.yaml")
 
-        m125 = estimate_memory_gb(c125, batch_size=4, seq_len=1024)
         m280 = estimate_memory_gb(c280, batch_size=2, seq_len=1024)
         m350 = estimate_memory_gb(c350, batch_size=2, seq_len=1024)
         m1b = estimate_memory_gb(c1b, batch_size=1, seq_len=1024)
-
-        self.assertGreater(m125["parameters_millions"], 120.0)
-        self.assertLess(m125["parameters_millions"], 135.0)
-        self.assertLess(m125["total_training_vram_est_gb"], 10.0)
 
         self.assertGreater(m280["parameters_millions"], 275.0)
         self.assertLess(m280["parameters_millions"], 290.0)
