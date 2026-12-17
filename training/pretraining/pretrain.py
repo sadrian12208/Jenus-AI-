@@ -55,7 +55,7 @@ class PretrainArgs:
     warmup_steps: int = 50
     grad_clip: float = 1.0
     eval_every: int = 100
-    save_every: int = 200
+    save_every: int = 100
     log_every: int = 10
     precision: str = "auto"  # auto, fp16, bf16, fp32
 
