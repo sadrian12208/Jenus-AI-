@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import torch
 from torch.utils.data import DataLoader, Dataset
 
@@ -60,35 +61,61 @@ class PretrainArgs:
 
 
 class PackedTextDataset(Dataset):
-    """Packs tokenized documents into fixed-length causal LM blocks."""
+    """Memory-mapped token dataset (nanoGPT style) using <200MB RAM even for 300M+ tokens."""
 
     def __init__(self, jsonl_path: str | Path, tokenizer: JenusBPEWrapper, seq_len: int) -> None:
         self.seq_len = seq_len
-        token_stream: list[int] = []
-        with open(jsonl_path, "r", encoding="utf-8") as fh:
-            for line in fh:
-                line = line.strip()
-                if not line:
-                    continue
-                obj = json.loads(line)
-                txt = obj.get("text", "")
-                if txt:
-                    token_stream.extend(tokenizer.encode(txt, add_eos=True))
+        src = Path(jsonl_path)
+        bin_path = src.with_suffix(".tokens.bin")
+        dtype = np.uint16 if tokenizer.vocab_size <= 65535 else np.int32
 
-        # Ensure at least one block if corpus is small
-        if len(token_stream) < seq_len + 1:
-            pad_id = tokenizer.pad_id if tokenizer.pad_id is not None else 0
-            token_stream.extend([pad_id] * (seq_len + 1 - len(token_stream)))
+        if not bin_path.exists() or bin_path.stat().st_mtime < src.stat().st_mtime:
+            print(f"[Data] Tokenizing {src.name} to disk cache ({bin_path.name})...", flush=True)
+            tmp_path = bin_path.with_suffix(".tmp.bin")
+            buf: list[int] = []
+            total_tokens = 0
+            lines_read = 0
+            with open(src, "r", encoding="utf-8") as fh, open(tmp_path, "wb") as out_f:
+                for line in fh:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    obj = json.loads(line)
+                    txt = obj.get("text", "")
+                    if txt:
+                        buf.extend(tokenizer.encode(txt, add_eos=True))
+                    lines_read += 1
+                    if len(buf) >= 250_000:
+                        arr = np.asarray(buf, dtype=dtype)
+                        arr.tofile(out_f)
+                        total_tokens += len(buf)
+                        buf.clear()
+                    if lines_read % 50_000 == 0:
+                        print(f"[Data]   tokenized {lines_read:,} records ({total_tokens + len(buf):,} tokens)...", flush=True)
 
-        self.tokens = torch.tensor(token_stream, dtype=torch.long)
-        self.num_blocks = max(1, (len(self.tokens) - 1) // seq_len)
+                if total_tokens + len(buf) < seq_len + 1:
+                    pad_id = tokenizer.pad_id if tokenizer.pad_id is not None else 0
+                    buf.extend([pad_id] * (seq_len + 1 - (total_tokens + len(buf))))
+                if buf:
+                    np.asarray(buf, dtype=dtype).tofile(out_f)
+                    total_tokens += len(buf)
+                    buf.clear()
+
+            tmp_path.replace(bin_path)
+            print(f"[Data] Finished {src.name}: {lines_read:,} records -> {total_tokens:,} tokens.", flush=True)
+        else:
+            print(f"[Data] Using cached tokenized binary: {bin_path.name}", flush=True)
+
+        self.data = np.memmap(bin_path, dtype=dtype, mode="r")
+        self.num_blocks = max(1, (len(self.data) - 1) // seq_len)
 
     def __len__(self) -> int:
         return self.num_blocks
 
     def __getitem__(self, idx: int) -> torch.Tensor:
         start = idx * self.seq_len
-        return self.tokens[start : start + self.seq_len]
+        block = np.array(self.data[start : start + self.seq_len], dtype=np.int64)
+        return torch.from_numpy(block)
 
 
 def resolve_precision(precision: str, device: torch.device) -> tuple[torch.dtype, bool]:
