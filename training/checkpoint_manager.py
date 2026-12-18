@@ -24,7 +24,7 @@ def save_training_checkpoint(
     train_loss: float,
     val_loss: float | None = None,
     extra_meta: dict[str, Any] | None = None,
-    keep_last_n: int = 3,
+    keep_last_n: int = 1,
 ) -> Path:
     """
     Save model, optimizer, scheduler, and metadata safely.
